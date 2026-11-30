@@ -23,6 +23,10 @@ jobs:
           echo "PR head:    ${{ github.event.pull_request.head.sha }}"
           ls -la
           sleep 10
+      - name: Try to open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --repo ${{ github.repository }} --title "Hello from run ${{ github.run_id }}" --body "Created by Actions."
 
   test:
     name: test
