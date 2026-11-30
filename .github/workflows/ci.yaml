@@ -23,6 +23,7 @@ jobs:
           echo "PR head:    ${{ github.event.pull_request.head.sha }}"
           ls -la
           sleep 10
+        run: exit 1
 
   test:
     name: test
@@ -32,7 +33,6 @@ jobs:
 
   ci-passed:
     name: ci-passed
-    if: always()
     needs: [lint, test]
     runs-on: ubuntu-latest
     steps:
