@@ -51,6 +51,7 @@ jobs:
   oidc-peek:
     name: oidc-peek
     runs-on: ubuntu-latest
+    environment: production
     permissions:
       id-token: write   # allows this job, and only this job, to request an OIDC token
     steps:
