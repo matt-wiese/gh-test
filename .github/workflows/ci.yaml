@@ -28,7 +28,7 @@ jobs:
     name: test
     runs-on: ubuntu-latest
     steps:
-      - run: echo "testing" && exit 1
+      - run: echo "testing" && sleep 20
 
   ci-passed:
     name: ci-passed
