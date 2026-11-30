@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Look around
+        run: |
+          echo "Event:      ${{ github.event_name }}"
+          echo "Ref:        ${{ github.ref }}"
+          echo "Commit:     ${{ github.sha }}"
+          echo "PR head:    ${{ github.event.pull_request.head.sha }}"
+          ls -la
+          sleep 10
+
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "testing" && sleep 20
+
+  ci-passed:
+    name: ci-passed
+    if: always()
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if any required job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
+      - run: echo "All required jobs passed."
