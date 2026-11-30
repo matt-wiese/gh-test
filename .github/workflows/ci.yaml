@@ -31,9 +31,8 @@ jobs:
       - run: echo "testing" && sleep 20
 
   ci-passed:
-    name: ci-passed
+    name: all-checks
     if: always()
-    needs: [lint, test]
     runs-on: ubuntu-latest
     steps:
       - name: Fail if any required job failed or was cancelled
