@@ -50,6 +50,7 @@ jobs:
 
   oidc-peek:
     name: oidc-peek
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
     permissions:
@@ -67,3 +68,12 @@ jobs:
           for key in ["iss", "aud", "sub", "repository", "ref", "event_name", "environment"]:
               print(f"{key:12} {claims.get(key)}")
           EOF
+
+  deploy:
+    name: deploy
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [ci-passed]
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo "Deploying ${{ github.sha }} to production"
